@@ -123,7 +123,47 @@
     {
       "name": "Agentic Coding",
       "slug": "agentic-coding",
-      "description": "Agentic Coding. Content to be published by the responsible group after their presentation."
+      "description": "Coding with AI agents, following Eden Marco's Agentic Coding with Claude Code: the theory of chapters 1 and 2 (context engineering and Claude Code's basic cycle) and a hands-on comparison that builds the same app, HookHub, by vibe coding and with spec-driven design.",
+      "children": [
+        {
+          "name": "Theory",
+          "slug": "theory",
+          "description": "The concepts behind agentic coding, following chapters 1 and 2 of the book: why an agent is much more than a prompt, how Claude Code manages context, and the basic cycle of building a project with it.",
+          "children": [
+            {
+              "name": "Ch. 1 · Context engineering",
+              "slug": "context-engineering",
+              "description": "The agent harness, prompt vs. context engineering, why context grows and fails (poisoning, confusion, clash), Claude Code's four strategies (write, select, compress, isolate), and the Goldilocks zone for system prompts.",
+              "markdown": "agentic-coding/theory/01-context-engineering.md"
+            },
+            {
+              "name": "Ch. 2 · The gist of Claude Code",
+              "slug": "the-gist-of-claude-code",
+              "description": "The basic cycle: create the project, /init and CLAUDE.md, the permission system, MCP with Playwright, frontend memory context, and spec-driven design in plan mode to build HookHub.",
+              "markdown": "agentic-coding/theory/02-the-gist-of-claude-code.md"
+            }
+          ]
+        },
+        {
+          "name": "Practice",
+          "slug": "practice",
+          "description": "The seminar demonstration: HookHub built twice with Claude Code, by vibe coding and with spec-driven design, with screenshots and a side-by-side comparison.",
+          "children": [
+            {
+              "name": "Vibe coding vs. spec-driven design",
+              "slug": "vibe-coding-vs-spec-driven-design",
+              "description": "One prompt vs. research, clarifying questions, a spec with acceptance criteria, a plan and tests: the same app, the same model, two very different results.",
+              "markdown": "agentic-coding/practice/vibe-coding-vs-spec-driven-design.md"
+            }
+          ]
+        },
+        {
+          "name": "Group team",
+          "slug": "team",
+          "description": "The members of the Agentic Coding group.",
+          "markdown": "agentic-coding/team/team.md"
+        }
+      ]
     },
     {
       "name": "Generative Deep Learning",
