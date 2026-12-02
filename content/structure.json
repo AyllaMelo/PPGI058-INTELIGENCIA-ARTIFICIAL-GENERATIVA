@@ -8,12 +8,12 @@
     {
       "name": "Large Language Model",
       "slug": "large-language-model",
-      "description": "Building an LLM from scratch, following Sebastian Raschka's Build a Large Language Model (From Scratch): the theory of chapters 1 to 3 and 6 and a hands-on class in notebooks, from the tokenizer to a GPT-2 that follows instructions.",
+      "description": "Building an LLM from scratch, following Sebastian Raschka's Build a Large Language Model (From Scratch): the theory of chapters 1 to 6 and a hands-on class in notebooks, from the tokenizer to a GPT-2 that follows instructions.",
       "children": [
         {
           "name": "Theory",
           "slug": "theory",
-          "description": "The concepts behind LLMs, following chapters 1 to 3 and 6 of the book: what an LLM is and the Transformer architecture, how text becomes numeric input, how the attention mechanism works, and how to fine-tune a pretrained model as a classifier.",
+          "description": "The concepts behind LLMs, following chapters 1 to 6 of the book: what an LLM is and the Transformer architecture, how text becomes numeric input, how the attention mechanism works, how a GPT model is assembled and generates text, how it is pretrained, and how to fine-tune a pretrained model as a classifier.",
           "children": [
             {
               "name": "Overview",
@@ -38,6 +38,18 @@
               "slug": "attention-mechanisms",
               "description": "The long-sequence problem, Query/Key/Value, attention scores, self-attention, context vector, causal mask, and multi-head attention, with a worked numeric example.",
               "markdown": "large-language-model/theory/03-attention-mechanisms.md"
+            },
+            {
+              "name": "Ch. 4 · Implementing a GPT model",
+              "slug": "implementing-a-gpt-model",
+              "description": "Assembling GPT-2 from scratch: the configuration, the overall architecture, layer normalization, the GELU feed-forward network, shortcut connections, the Transformer block, counting the parameters (124M vs. 163M and weight tying), and generating text.",
+              "markdown": "large-language-model/theory/04-implementing-a-gpt-model.md"
+            },
+            {
+              "name": "Ch. 5 · Pretraining on unlabeled data",
+              "slug": "pretraining",
+              "description": "Teaching the model to produce meaningful text: the cross-entropy loss and perplexity, training and validation loss, the training loop, temperature and top-k decoding, saving and loading weights, and loading OpenAI's official GPT-2 weights.",
+              "markdown": "large-language-model/theory/05-pretraining.md"
             },
             {
               "name": "Ch. 6 · Fine-tuning for classification",
