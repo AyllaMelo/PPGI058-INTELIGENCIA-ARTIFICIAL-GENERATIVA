@@ -123,12 +123,12 @@
     {
       "name": "Agentic Coding",
       "slug": "agentic-coding",
-      "description": "Coding with AI agents, following Eden Marco's Agentic Coding with Claude Code: the theory of chapters 1 and 2 (context engineering and Claude Code's basic cycle) and a hands-on comparison that builds the same app, HookHub, by vibe coding and with spec-driven design.",
+      "description": "Coding with AI agents, following Eden Marco's Agentic Coding with Claude Code: the theory of chapters 1, 2 and 11 (context engineering, Claude Code's basic cycle and deep agents) and a hands-on comparison that builds the same app, HookHub, by vibe coding and with spec-driven design.",
       "children": [
         {
           "name": "Theory",
           "slug": "theory",
-          "description": "The concepts behind agentic coding, following chapters 1 and 2 of the book: why an agent is much more than a prompt, how Claude Code manages context, and the basic cycle of building a project with it.",
+          "description": "The concepts behind agentic coding, following chapters 1, 2 and 11 of the book: why an agent is much more than a prompt, how Claude Code manages context, the basic cycle of building a project with it, and what makes an agent deep.",
           "children": [
             {
               "name": "Ch. 1 · Context engineering",
@@ -141,6 +141,12 @@
               "slug": "the-gist-of-claude-code",
               "description": "The basic cycle: create the project, /init and CLAUDE.md, the permission system, MCP with Playwright, frontend memory context, and spec-driven design in plan mode to build HookHub.",
               "markdown": "agentic-coding/theory/02-the-gist-of-claude-code.md"
+            },
+            {
+              "name": "Ch. 11 · Understanding deep agents",
+              "slug": "understanding-deep-agents",
+              "description": "Shallow (ReAct) vs. deep agents, why the innovation is in the harness, and the four pillars of a deep agent: a planning tool, subagents, a filesystem and a strong system prompt, in Claude Code and LangChain Deep Agents.",
+              "markdown": "agentic-coding/theory/11-understanding-deep-agents.md"
             }
           ]
         },
