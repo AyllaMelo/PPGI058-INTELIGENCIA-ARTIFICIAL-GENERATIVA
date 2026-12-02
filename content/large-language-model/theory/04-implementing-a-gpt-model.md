@@ -45,6 +45,8 @@ flowchart TB
 
 Because every block keeps the shape `(batch, tokens, 768)`, the blocks stack like identical Lego pieces — that is what makes the model easy to scale.
 
+The **Dropout** steps (`drop_rate = 0.1`) randomly zero out 10% of the activations *during training only*. This stops the model from relying too much on any single feature and reduces overfitting; it is turned off at inference (`model.eval()`), so it never changes the shape.
+
 ## Layer normalization
 
 Deep networks train badly when activations drift to very different scales. **Layer normalization** rescales each token's vector to mean 0 and variance 1, then applies two *learnable* parameters, `scale` and `shift`, so the model can undo the normalization when it helps.
@@ -57,6 +59,17 @@ out  = scale * norm + shift
 ```
 
 Normalizing over the **last** dimension (the 768 features) means each token is normalized independently of the others in the sequence.
+
+A tiny worked example on a 3-feature vector:
+
+```text
+x    = [2, 4, 6]
+mean = 4
+var  = ((2−4)² + (4−4)² + (6−4)²) / 3 = 8/3 ≈ 2.667
+norm = [(2−4), (4−4), (6−4)] / √2.667 ≈ [−1.22, 0, 1.22]
+```
+
+The values keep their relative order but now have mean 0 and variance 1. `scale` (initialized to 1) and `shift` (initialized to 0) then let training adjust this if a different scale works better.
 
 ## GELU and the feed-forward network
 
@@ -86,6 +99,16 @@ GELU is smooth (differentiable everywhere) and does not kill negative inputs abr
 GELU(x) ≈ 0.5 · x · (1 + tanh[ √(2/π) · (x + 0.044715 · x³) ])
 ```
 
+Side by side, the difference is clearest for negative inputs — ReLU flattens them all to 0, while GELU lets a little through:
+
+| x | ReLU(x) | GELU(x) |
+|---|---|---|
+| −2 | 0 | −0.05 |
+| −1 | 0 | −0.16 |
+| 0 | 0 | 0 |
+| 1 | 1 | 0.84 |
+| 2 | 2 | 1.95 |
+
 ## Shortcut (residual) connections
 
 As a network gets deeper, gradients shrink as they travel back to the early layers — the **vanishing gradient** problem, and the network stops learning. A **shortcut connection** adds the input of a sub-layer back to its output:
@@ -95,6 +118,18 @@ x = x + sublayer(x)
 ```
 
 This gives the gradient a direct path backward and lets the sub-layer learn only the *residual* (the change) instead of the whole transformation. Every Transformer block uses two of them.
+
+The book makes this concrete with a 5-layer network: it measures the average gradient reaching each layer, once without shortcuts and once with them.
+
+| Layer | Mean gradient **without** shortcut | Mean gradient **with** shortcut |
+|---|---|---|
+| 1 (earliest) | 0.0002 | 0.22 |
+| 2 | 0.0001 | 0.21 |
+| 3 | 0.0007 | 0.33 |
+| 4 | 0.0014 | 0.27 |
+| 5 (latest) | 0.0050 | 1.33 |
+
+Without shortcuts the gradient reaching layer 1 is about **1000× smaller** than the one reaching layer 5: the early layers barely learn. With shortcuts the gradient stays healthy all the way back. This is why a 12- or 48-layer GPT is trainable at all.
 
 ## The Transformer block
 

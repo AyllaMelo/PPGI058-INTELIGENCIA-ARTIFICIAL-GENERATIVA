@@ -23,6 +23,12 @@ loss = −log( P(correct token) )
 
 A fresh, untrained model has a loss around **10.8** — it is guessing uniformly. Training drives it down. Exponentiating the loss gives the **perplexity**, an easier-to-read number: "on average, the model is as unsure as if it had to choose among this many equally likely tokens."
 
+```text
+perplexity = exp(loss)
+exp(10.82) ≈ 50000   # ~the whole vocabulary: pure guessing
+exp(2.0)   ≈ 7.4     # effectively choosing among ~7 tokens
+```
+
 ## Training and validation loss
 
 The text is split into a **training** set and a **validation** set. We watch both losses:
@@ -73,6 +79,26 @@ Greedy decoding (always `argmax`) is deterministic and repetitive. Two knobs add
 | `T → 0` / greedy | Deterministic, repetitive |
 | `T = 0.7`, top-k | Coherent with some variety (common default) |
 | `T = 1.5` | Creative but more incoherent |
+
+See it on three candidate tokens with logits 2.0, 1.0 and 0.1. Temperature reshapes the softmax probabilities before sampling:
+
+| Token (logit) | `T = 0.5` | `T = 1` | `T = 2` |
+|---|---|---|---|
+| A (2.0) | 0.86 | 0.66 | 0.50 |
+| B (1.0) | 0.12 | 0.24 | 0.30 |
+| C (0.1) | 0.02 | 0.10 | 0.19 |
+
+`T = 0.5` concentrates the mass on A (safe, repetitive); `T = 2` flattens it so B and C get a real chance (diverse, riskier).
+
+**Top-k** then trims the tail before sampling. With 5 tokens and `k = 2`, only the two highest logits survive; softmax runs over just those:
+
+```text
+logits   = [3.2, 2.1, 0.8, 0.3, −0.5]
+top-2    = [3.2, 2.1, −∞, −∞, −∞]     # the rest become 0 probability
+softmax  = [0.75, 0.25,  0,  0,  0]    # sample only from A or B
+```
+
+Putting both together:
 
 ```text
 logits = logits / temperature
