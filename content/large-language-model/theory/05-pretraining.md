@@ -2,17 +2,21 @@
 
 The GPT from [chapter 4](04-implementing-a-gpt-model.md) has the right architecture but random weights, so it produces gibberish. **Pretraining** is where it learns: we measure how wrong it is with a loss, run a training loop that reduces that loss, control how it generates with temperature and top-k, and — because training a real GPT-2 from scratch is far too expensive for a laptop — load OpenAI's published weights.
 
-> The diagrams on this page are schematic. The concrete numbers come from the [notebook](../practice/04-pretraining.md), trained on the short story *The Verdict*.
+> The figures on this page are from the book (Raschka, *Build a Large Language Model (From Scratch)*). The concrete numbers come from the [notebook](../practice/04-pretraining.md), trained on the short story *The Verdict*.
 
 ## Measuring how wrong the model is: the loss
 
 A language model outputs, for each position, a probability distribution over the 50,257 tokens. Pretraining is **next-token prediction**: the target for each input token is simply the following token in the text. We want the model to assign a high probability to the correct next token.
+
+![Before training, the model produces random next-token probabilities; the goal of training is to maximize the probability at the index of each target token](figures/fig-5-6-target-probabilities.png)
 
 The loss is the **cross-entropy**, which is the negative log-probability the model gave to the correct token:
 
 ```text
 loss = −log( P(correct token) )
 ```
+
+![Computing the loss: the target-token probabilities are turned into log probabilities, averaged, and negated to give the cross-entropy loss](figures/fig-5-7-cross-entropy-loss.png)
 
 | Probability of the correct token | Loss |
 |---|---|
@@ -36,25 +40,13 @@ The text is split into a **training** set and a **validation** set. We watch bot
 - **Training loss** going down means the model is fitting the data it sees.
 - **Validation loss** going down means it is actually *generalizing*. When training loss keeps falling but validation loss starts rising, the model is **overfitting** — memorizing instead of learning.
 
-```mermaid
-flowchart LR
-  A["Corpus"] --> B["Training split<br/>(model learns on this)"]
-  A --> C["Validation split<br/>(only measured, never trained on)"]
-```
+![The input text is split into a training portion and a validation portion, each tokenized, chunked into fixed-length sequences, and organized into batches](figures/fig-5-9-train-val-split.png)
 
 ## The training loop
 
 Training repeats one cycle over batches of input/target pairs, for several passes over the data (*epochs*):
 
-```mermaid
-flowchart TB
-  A["Get a batch (inputs, targets)"] --> B["Forward: logits = model(inputs)"]
-  B --> C["Loss = cross_entropy(logits, targets)"]
-  C --> D["Backward: loss.backward()<br/>compute gradients"]
-  D --> E["optimizer.step()<br/>update the weights"]
-  E --> F["optimizer.zero_grad()<br/>reset gradients"]
-  F --> A
-```
+![A typical PyTorch training loop: iterate over epochs and batches, reset gradients, compute the loss, backpropagate, and update the weights; optionally print losses and generate sample text](figures/fig-5-11-training-loop.png)
 
 ```python
 for epoch in range(num_epochs):
@@ -66,6 +58,8 @@ for epoch in range(num_epochs):
 ```
 
 The optimizer is **AdamW**. Every `step()` nudges each weight a little in the direction that reduces the loss, scaled by the learning rate. Over thousands of steps the generated text goes from noise to fluent sentences in the style of the training corpus.
+
+In the notebook, training for 10 epochs drives the training loss from **9.78 down to 0.39** — the output goes from `"Every effort moves you,,,,,,"` to grammatical sentences. But the validation loss stops improving around **6.4 after epoch 2**: because *The Verdict* is tiny, the model quickly **overfits** and starts reproducing the story verbatim. On a real corpus this gap would stay small; here it is a vivid reminder of why we watch the validation loss.
 
 ## Controlling generation: temperature and top-k
 
@@ -98,6 +92,8 @@ top-2    = [3.2, 2.1, −∞, −∞, −∞]     # the rest become 0 probabilit
 softmax  = [0.75, 0.25,  0,  0,  0]    # sample only from A or B
 ```
 
+![Top-k sampling with k = 3: keep the three highest logits, mask the rest with −∞, then apply softmax so all probability mass sits on the top-k tokens](figures/fig-5-15-top-k.png)
+
 Putting both together:
 
 ```text
@@ -120,13 +116,15 @@ torch.save({
 
 ## Loading the official GPT-2 weights
 
-Can we pretrain a real GPT-2 on a laptop? **No.** The original was trained on billions of tokens across many GPUs for days. Instead we download OpenAI's published 124M weights and copy them into our architecture — which works precisely because we rebuilt GPT-2 *exactly*, name by name and shape by shape.
+Can we pretrain a real GPT-2 on a laptop? **No.** To put the scale in perspective, training the 7-billion-parameter Llama 2 took about **184,320 GPU-hours** on A100s over 2 trillion tokens — roughly **US$690,000** of cloud compute. Instead we download OpenAI's published 124M weights and copy them into our architecture — which works precisely because we rebuilt GPT-2 *exactly*, name by name and shape by shape.
 
 ```mermaid
 flowchart LR
   A["OpenAI GPT-2 124M<br/>pretrained weights"] --> B["Copy into our GPTModel<br/>(matching shapes)"]
   B --> C["A model that writes fluent English"]
 ```
+
+![The four GPT-2 sizes share the same architecture; only the embedding dimension, the number of heads, and the number of transformer blocks change (124M to 1558M parameters)](figures/fig-5-17-gpt2-sizes.png)
 
 Loading these weights turns the gibberish generator from chapter 4 into a model that produces coherent text — and becomes the starting point for the fine-tuning chapters: a [classifier](06-fine-tuning-for-classification.md) (ch. 6) and an instruction-following assistant (ch. 7).
 
