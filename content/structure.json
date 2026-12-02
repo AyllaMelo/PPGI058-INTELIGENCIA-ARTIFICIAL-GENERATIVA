@@ -13,7 +13,7 @@
         {
           "name": "Theory",
           "slug": "theory",
-          "description": "The concepts behind LLMs, following chapters 1 to 7 of the book: what an LLM is and the Transformer architecture, how text becomes numeric input, how the attention mechanism works, how a GPT model is assembled and generates text, how it is pretrained, how to fine-tune it as a classifier, and how to fine-tune it to follow instructions.",
+          "description": "The concepts behind LLMs, following chapters 1 to 7 of the book plus an extra note on parameters and scaling: what an LLM is and the Transformer architecture, how text becomes numeric input, how attention works, how a GPT model is assembled and pretrained, how to fine-tune it as a classifier or assistant, and how scale and modern LLM families work.",
           "children": [
             {
               "name": "Overview",
@@ -62,6 +62,12 @@
               "slug": "fine-tuning-to-follow-instructions",
               "description": "Turning a pretrained LLM into a chat assistant: Alpaca prompt formatting, dynamic per-batch padding with -100 target masking, full-model SFT, model size vs. factual knowledge, LLM-as-a-judge evaluation, and preference alignment (RLHF/DPO).",
               "markdown": "large-language-model/theory/07-fine-tuning-to-follow-instructions.md"
+            },
+            {
+              "name": "Extra · Parameters and scale",
+              "slug": "extra-parameters",
+              "description": "Where GPT-2's configuration numbers come from, the four GPT-2 sizes (124M to 1.5B) and weight tying, width vs. depth scaling to GPT-3 (175B), memory budgets, bias and gradients, and how the same decoder foundation evolves into Llama, Qwen3, Gemma 3, and frontier models.",
+              "markdown": "large-language-model/theory/extra-parameters.md"
             }
           ]
         },
