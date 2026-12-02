@@ -5,3 +5,4 @@ This section was written by the **LLMs in Production** group of the Generative A
 ## LLMs in Production
 
 - **Waldsson Sacramento** (Local LLMs with LM Studio) — [LinkedIn](https://www.linkedin.com/in/waldssonsacramento/) · [Lattes](https://busca-cv-lattes.cnpq.br/curriculo/9272873213983846)
+- **Douglas Chalegre** (LLMs in production with Amazon SageMaker) — [GitHub](https://github.com/douglaschalegre)
