@@ -1,0 +1,9 @@
+# Interface e kernel para executar os dois notebooks.
+jupyterlab>=4,<5
+ipykernel>=6,<8
+# Visualizações locais; o restante da prática usa a biblioteca padrão.
+matplotlib>=3.8,<4
+# Leitura e execução programática opcionais para verificar a entrega.
+nbformat>=5.10,<6
+nbclient>=0.10,<1
+# O SDK MCP é opcional e isolado pelo comando uv documentado no guia.

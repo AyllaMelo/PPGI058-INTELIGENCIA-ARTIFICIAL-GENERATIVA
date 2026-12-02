@@ -363,12 +363,12 @@
     {
       "name": "Agentic Coding",
       "slug": "agentic-coding",
-      "description": "Coding with AI agents, following Eden Marco's Agentic Coding with Claude Code: the theory of chapters 1, 2 and 11 (context engineering, Claude Code's basic cycle and deep agents) and a hands-on comparison that builds the same app, HookHub, by vibe coding and with spec-driven design.",
+      "description": "Coding with AI agents, following Eden Marco's Agentic Coding with Claude Code: the theory of chapters 1, 2 and 11 (context engineering, Claude Code's basic cycle and deep agents) and a hands-on comparison that builds the same app, HookHub, by vibe coding and with spec-driven design. Chapters 3 and 4 add essential Claude Code commands, MCP, plugins and the DevGuard laboratory.",
       "children": [
         {
           "name": "Theory",
           "slug": "theory",
-          "description": "The concepts behind agentic coding, following chapters 1, 2 and 11 of the book: why an agent is much more than a prompt, how Claude Code manages context, the basic cycle of building a project with it, and what makes an agent deep.",
+          "description": "The concepts behind agentic coding, following chapters 1, 2 and 11 of the book: why an agent is much more than a prompt, how Claude Code manages context, the basic cycle of building a project with it, and what makes an agent deep. Chapters 3 and 4 cover essential commands, MCP servers and plugins.",
           "children": [
             {
               "name": "Ch. 1 · Context engineering",
@@ -383,6 +383,18 @@
               "markdown": "agentic-coding/theory/02-the-gist-of-claude-code.md"
             },
             {
+              "name": "Ch. 3 · Essential commands in Claude Code",
+              "slug": "essential-commands",
+              "description": "Session, memory, hooks, rewind and skills.",
+              "markdown": "agentic-coding/theory/03-essential-commands.md"
+            },
+            {
+              "name": "Ch. 4 · MCP servers and plugins",
+              "slug": "mcp-servers-and-plugins",
+              "description": "Tool discovery, context, CodeMode and packaging.",
+              "markdown": "agentic-coding/theory/04-mcp-servers-and-plugins.md"
+            },
+            {
               "name": "Ch. 11 · Understanding deep agents",
               "slug": "understanding-deep-agents",
               "description": "Shallow (ReAct) vs. deep agents, why the innovation is in the harness, and the four pillars of a deep agent: a planning tool, subagents, a filesystem and a strong system prompt, in Claude Code and LangChain Deep Agents.",
@@ -393,13 +405,19 @@
         {
           "name": "Practice",
           "slug": "practice",
-          "description": "The seminar demonstration: HookHub built twice with Claude Code, by vibe coding and with spec-driven design, with screenshots and a side-by-side comparison.",
+          "description": "The seminar demonstration: HookHub built twice with Claude Code, by vibe coding and with spec-driven design, with screenshots and a side-by-side comparison. DevGuard demonstrates hooks and MCP exchanges in a local notebook.",
           "children": [
             {
               "name": "Vibe coding vs. spec-driven design",
               "slug": "vibe-coding-vs-spec-driven-design",
               "description": "One prompt vs. research, clarifying questions, a spec with acceptance criteria, a plan and tests: the same app, the same model, two very different results.",
               "markdown": "agentic-coding/practice/vibe-coding-vs-spec-driven-design.md"
+            },
+            {
+              "name": "DevGuard · Chapters 3 and 4",
+              "slug": "devguard-claude-code",
+              "description": "A discount project demonstrates a local hook, Git and real MCP messages.",
+              "markdown": "agentic-coding/practice/devguard-claude-code.md"
             }
           ]
         },
