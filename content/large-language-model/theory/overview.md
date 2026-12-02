@@ -12,10 +12,10 @@ We explore the main concepts behind **Large Language Models (LLMs)**, from their
 | Ch. 4 | Implementing a GPT model from scratch to generate text | [Theory](04-implementing-a-gpt-model.md) · [Notebook 03](../practice/03-gpt-and-generation.md) |
 | Ch. 5 | Pretraining on unlabeled data | [Theory](05-pretraining.md) · [Notebook 04](../practice/04-pretraining.md) |
 | Ch. 6 | Fine-tuning for classification | [Theory](06-fine-tuning-for-classification.md) · [Notebook 05](../practice/05-classifier.md) |
-| Ch. 7 | Fine-tuning to follow instructions | [Notebook 06](../practice/06-assistant.md) |
-| Extra | Why these parameters? From GPT-2 to GPT-3, Llama and Claude | [Notebook 07](../practice/07-parameters.md) |
+| Ch. 7 | Fine-tuning to follow instructions | [Theory](07-fine-tuning-to-follow-instructions.md) · [Notebook 06](../practice/06-assistant.md) |
+| Extra | Why these parameters? From GPT-2 to GPT-3, Llama and Claude | [Theory](extra-parameters.md) · [Notebook 07](../practice/07-parameters.md) |
 
-The **Theory** section follows the presentation slides (chapters 1 to 3), adds chapters 4 and 5 — building the GPT model and pretraining it — and chapter 6, fine-tuning for classification. The **Practice** section contains the class notebooks, with the code and outputs of every experiment.
+The **Theory** section follows the presentation slides (chapters 1 to 3), adds chapters 4 to 7 — building the GPT model, pretraining it, fine-tuning for classification, and fine-tuning to follow instructions — plus an extra note on parameters, scaling, and modern LLM families. The **Practice** section contains the class notebooks, with the code and outputs of every experiment.
 
 ## The three stages
 

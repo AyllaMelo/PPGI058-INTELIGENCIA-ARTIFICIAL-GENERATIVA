@@ -2,7 +2,9 @@
 
 How the pieces from the previous chapters — token and positional embeddings (ch. 2) and multi-head attention (ch. 3) — are assembled into a complete **GPT-2** that generates text. We build the architecture layer by layer: normalization, the feed-forward network, shortcut connections, the Transformer block, and finally the full model.
 
-> The diagrams on this page are schematic. The concrete shapes and parameter counts come from the 124M-parameter configuration used in the [notebook](../practice/03-gpt-and-generation.md).
+> The figures on this page are from the book (Raschka, *Build a Large Language Model (From Scratch)*). The concrete shapes and parameter counts come from the 124M-parameter configuration used in the [notebook](../practice/03-gpt-and-generation.md).
+
+![A GPT model: on top of the embedding layers, it consists of one or more transformer blocks containing the masked multi-head attention module from chapter 3](figures/fig-4-2-gpt-model-overview.png)
 
 ## The GPT-2 configuration
 
@@ -60,6 +62,8 @@ out  = scale * norm + shift
 
 Normalizing over the **last** dimension (the 768 features) means each token is normalized independently of the others in the sequence.
 
+![Layer normalization: the outputs (activations) of a layer are rescaled to have a mean of 0 and a variance of 1](figures/fig-4-5-layer-normalization.png)
+
 A tiny worked example on a 3-feature vector:
 
 ```text
@@ -78,6 +82,8 @@ Inside each block, after attention, every token passes through a small **feed-fo
 ```text
 768 → 3072 → GELU → 3072 → 768
 ```
+
+![The feed forward network expands the embedding dimension by a factor of 4 and then contracts it back](figures/fig-4-9-feed-forward.png)
 
 The non-linearity is **GELU** (Gaussian Error Linear Unit), not the classic ReLU:
 
@@ -131,24 +137,15 @@ The book makes this concrete with a 5-layer network: it measures the average gra
 
 Without shortcuts the gradient reaching layer 1 is about **1000× smaller** than the one reaching layer 5: the early layers barely learn. With shortcuts the gradient stays healthy all the way back. This is why a 12- or 48-layer GPT is trainable at all.
 
+![A deep network without shortcut connections (left) and with them (right): the shortcut adds a layer's input to its output, keeping the gradients large even in early layers](figures/fig-4-12-shortcut-connections.png)
+
 ## The Transformer block
 
-The block wires together everything above. GPT-2 uses **pre-LayerNorm**: normalization comes *before* each sub-layer, and the shortcut carries the un-normalized input.
+The block wires together everything above. GPT-2 uses **pre-LayerNorm**: normalization comes *before* each sub-layer, and the shortcut carries the un-normalized input. The output keeps the same shape as the input, so blocks can be stacked directly.
 
-```mermaid
-flowchart TB
-  x["x (input)"] --> n1["LayerNorm"]
-  n1 --> att["Multi-head attention"]
-  att --> d1["Dropout"]
-  d1 --> s1(("+"))
-  x -. shortcut .-> s1
-  s1 --> n2["LayerNorm"]
-  n2 --> ff["Feed-forward + GELU"]
-  ff --> d2["Dropout"]
-  d2 --> s2(("+"))
-  s1 -. shortcut .-> s2
-  s2 --> out["output (same shape)"]
-```
+The original transformer did the opposite — **post-LayerNorm**, normalizing *after* each sub-layer — which tends to give worse, less stable training dynamics. Moving the normalization to the front is one of the small changes that makes deep GPTs train reliably.
+
+![A transformer block: LayerNorm 1 → masked multi-head attention → dropout → shortcut, then LayerNorm 2 → feed forward → dropout → shortcut](figures/fig-4-13-transformer-block.png)
 
 In code:
 
@@ -169,7 +166,11 @@ x = x + shortcut
 
 ## Assembling the GPT model and counting parameters
 
-The full model is: the two embedding tables, dropout, the stack of blocks, the final LayerNorm, and the output head. Counting the parameters of the 124M configuration gives a surprise:
+The full model is: the two embedding tables, dropout, the stack of blocks, the final LayerNorm, and the output head.
+
+![The full GPT model: tokenized text → token + positional embeddings → 12 stacked transformer blocks → final LayerNorm → linear output layer](figures/fig-4-15-gpt-architecture.png)
+
+Counting the parameters of the 124M configuration gives a surprise:
 
 | Component | Parameters |
 |---|---|
@@ -181,6 +182,8 @@ The full model is: the two embedding tables, dropout, the stack of blocks, the f
 | **Total** | **163,009,536** |
 
 The model is known as **GPT-2 124M**, but it actually has **163M** parameters. The difference is exactly the output head (38.6M), the same size as the token embedding. In the original GPT-2 these two layers **share their weights** (*weight tying*), so they count only once: `163M − 38.6M ≈ 124M`. The book leaves the two layers separate in the chapter code.
+
+At 4 bytes per parameter (float32), those 163M parameters take about **622 MB** of memory (`163,009,536 × 4 / 1024² ≈ 621.83 MB`) — a sense of how much even the *smallest* GPT-2 weighs.
 
 ## Generating text
 
@@ -202,6 +205,8 @@ for _ in range(max_new_tokens):
     idx_next = torch.argmax(logits, dim=-1)    # greedy: most likely token
     idx = torch.cat((idx, idx_next), dim=1)    # append and repeat
 ```
+
+![Generating text one token at a time: starting from "Hello, I am", each iteration predicts the next token and appends it to the context](figures/fig-4-16-text-generation.png)
 
 With random weights the output is word salad (`"Hello, I am Featureiman Byes…"`). Teaching the model to produce meaningful text is the job of **pretraining**, in [chapter 5](05-pretraining.md).
 

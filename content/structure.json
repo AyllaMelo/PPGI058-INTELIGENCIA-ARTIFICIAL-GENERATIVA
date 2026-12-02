@@ -13,7 +13,7 @@
         {
           "name": "Theory",
           "slug": "theory",
-          "description": "The concepts behind LLMs, following chapters 1 to 6 of the book: what an LLM is and the Transformer architecture, how text becomes numeric input, how the attention mechanism works, how a GPT model is assembled and generates text, how it is pretrained, and how to fine-tune a pretrained model as a classifier.",
+          "description": "The concepts behind LLMs, following chapters 1 to 7 of the book plus an extra note on parameters and scaling: what an LLM is and the Transformer architecture, how text becomes numeric input, how attention works, how a GPT model is assembled and pretrained, how to fine-tune it as a classifier or assistant, and how scale and modern LLM families work.",
           "children": [
             {
               "name": "Overview",
@@ -56,6 +56,18 @@
               "slug": "fine-tuning-for-classification",
               "description": "Turning a pretrained LLM into a classifier: instruction vs. classification fine-tuning, preparing and padding a labeled dataset, replacing the output head, choosing which layers to train, why only the last token is used, loss and accuracy, and a spam classifier.",
               "markdown": "large-language-model/theory/06-fine-tuning-for-classification.md"
+            },
+            {
+              "name": "Ch. 7 · Fine-tuning to follow instructions",
+              "slug": "fine-tuning-to-follow-instructions",
+              "description": "Turning a pretrained LLM into a chat assistant: Alpaca prompt formatting, dynamic per-batch padding with -100 target masking, full-model SFT, model size vs. factual knowledge, LLM-as-a-judge evaluation, and preference alignment (RLHF/DPO).",
+              "markdown": "large-language-model/theory/07-fine-tuning-to-follow-instructions.md"
+            },
+            {
+              "name": "Extra · Parameters and scale",
+              "slug": "extra-parameters",
+              "description": "Where GPT-2's configuration numbers come from, the four GPT-2 sizes (124M to 1.5B) and weight tying, width vs. depth scaling to GPT-3 (175B), memory budgets, bias and gradients, and how the same decoder foundation evolves into Llama, Qwen3, Gemma 3, and frontier models.",
+              "markdown": "large-language-model/theory/extra-parameters.md"
             }
           ]
         },
@@ -230,7 +242,7 @@
     {
       "name": "LLMs in Production",
       "slug": "llms-in-production",
-      "description": "Running LLMs in production, starting from the first step of the deploy: a model running locally with LM Studio and served through an OpenAI-compatible API, the same format used by production inference servers.",
+      "description": "Running LLMs locally with LM Studio and deploying them on AWS with Amazon SageMaker: inference APIs, platform setup, model deployment, and endpoint operations.",
       "children": [
         {
           "name": "Local LLMs with LM Studio",
@@ -290,6 +302,51 @@
                   "slug": "the-model-as-an-api",
                   "description": "Starting the LM Studio server, calling it with curl, and a standard-library Python client whose only link to the laptop is BASE_URL.",
                   "markdown": "llms-in-production/local-llms/practice/02-the-model-as-an-api.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "LLMs with Amazon SageMaker",
+          "slug": "aws-sagemaker",
+          "description": "Douglas Chalegre's contribution: Amazon SageMaker platform setup, custom and JumpStart deployment, HyperPod scope, and a supplementary managed-endpoint walkthrough.",
+          "children": [
+            {
+              "name": "Theory",
+              "slug": "theory",
+              "description": "Platform concepts, setup, deployment paths, and endpoint operations based on the AWS references used in the presentation.",
+              "children": [
+                {
+                  "name": "Overview and references",
+                  "slug": "overview",
+                  "description": "Presentation scope, reading roadmap, and the four original AWS references.",
+                  "markdown": "llms-in-production/aws-sagemaker/theory/overview.md"
+                },
+                {
+                  "name": "Platform and setup",
+                  "slug": "platform-and-setup",
+                  "description": "Amazon SageMaker, Unified Studio, SageMaker AI, unified domains, and projects.",
+                  "markdown": "llms-in-production/aws-sagemaker/theory/01-platform-and-setup.md"
+                },
+                {
+                  "name": "Deployment and operations",
+                  "slug": "deployment-and-operations",
+                  "description": "Custom models, JumpStart, HyperPod prerequisites, request contracts, monitoring, and cleanup.",
+                  "markdown": "llms-in-production/aws-sagemaker/theory/02-deployment-and-operations.md"
+                }
+              ]
+            },
+            {
+              "name": "Practice",
+              "slug": "practice",
+              "description": "Supplementary study procedure for a managed endpoint through SageMaker AI Studio.",
+              "children": [
+                {
+                  "name": "JumpStart endpoint walkthrough",
+                  "slug": "jumpstart-endpoint",
+                  "description": "Prepare, deploy, invoke, observe, and clean up a managed endpoint; includes a model-dependent Boto3 request example.",
+                  "markdown": "llms-in-production/aws-sagemaker/practice/01-jumpstart-endpoint.md"
                 }
               ]
             }
