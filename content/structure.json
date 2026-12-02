@@ -8,12 +8,12 @@
     {
       "name": "Large Language Model",
       "slug": "large-language-model",
-      "description": "Building an LLM from scratch, following Sebastian Raschka's Build a Large Language Model (From Scratch): the theory of chapters 1 to 3 and 6 and a hands-on class in notebooks, from the tokenizer to a GPT-2 that follows instructions.",
+      "description": "Building an LLM from scratch, following Sebastian Raschka's Build a Large Language Model (From Scratch): the theory of chapters 1 to 6 and a hands-on class in notebooks, from the tokenizer to a GPT-2 that follows instructions.",
       "children": [
         {
           "name": "Theory",
           "slug": "theory",
-          "description": "The concepts behind LLMs, following chapters 1 to 3 and 6 of the book: what an LLM is and the Transformer architecture, how text becomes numeric input, how the attention mechanism works, and how to fine-tune a pretrained model as a classifier.",
+          "description": "The concepts behind LLMs, following chapters 1 to 7 of the book plus an extra note on parameters and scaling: what an LLM is and the Transformer architecture, how text becomes numeric input, how attention works, how a GPT model is assembled and pretrained, how to fine-tune it as a classifier or assistant, and how scale and modern LLM families work.",
           "children": [
             {
               "name": "Overview",
@@ -40,10 +40,34 @@
               "markdown": "large-language-model/theory/03-attention-mechanisms.md"
             },
             {
+              "name": "Ch. 4 · Implementing a GPT model",
+              "slug": "implementing-a-gpt-model",
+              "description": "Assembling GPT-2 from scratch: the configuration, the overall architecture, layer normalization, the GELU feed-forward network, shortcut connections, the Transformer block, counting the parameters (124M vs. 163M and weight tying), and generating text.",
+              "markdown": "large-language-model/theory/04-implementing-a-gpt-model.md"
+            },
+            {
+              "name": "Ch. 5 · Pretraining on unlabeled data",
+              "slug": "pretraining",
+              "description": "Teaching the model to produce meaningful text: the cross-entropy loss and perplexity, training and validation loss, the training loop, temperature and top-k decoding, saving and loading weights, and loading OpenAI's official GPT-2 weights.",
+              "markdown": "large-language-model/theory/05-pretraining.md"
+            },
+            {
               "name": "Ch. 6 · Fine-tuning for classification",
               "slug": "fine-tuning-for-classification",
               "description": "Turning a pretrained LLM into a classifier: instruction vs. classification fine-tuning, preparing and padding a labeled dataset, replacing the output head, choosing which layers to train, why only the last token is used, loss and accuracy, and a spam classifier.",
               "markdown": "large-language-model/theory/06-fine-tuning-for-classification.md"
+            },
+            {
+              "name": "Ch. 7 · Fine-tuning to follow instructions",
+              "slug": "fine-tuning-to-follow-instructions",
+              "description": "Turning a pretrained LLM into a chat assistant: Alpaca prompt formatting, dynamic per-batch padding with -100 target masking, full-model SFT, model size vs. factual knowledge, LLM-as-a-judge evaluation, and preference alignment (RLHF/DPO).",
+              "markdown": "large-language-model/theory/07-fine-tuning-to-follow-instructions.md"
+            },
+            {
+              "name": "Extra · Parameters and scale",
+              "slug": "extra-parameters",
+              "description": "Where GPT-2's configuration numbers come from, the four GPT-2 sizes (124M to 1.5B) and weight tying, width vs. depth scaling to GPT-3 (175B), memory budgets, bias and gradients, and how the same decoder foundation evolves into Llama, Qwen3, Gemma 3, and frontier models.",
+              "markdown": "large-language-model/theory/extra-parameters.md"
             }
           ]
         },
@@ -113,22 +137,238 @@
     {
       "name": "Small Language Model",
       "slug": "small-language-model",
-      "description": "Small Language Models. Content to be published by the responsible group after their presentation."
+      "description": "Domain-Specific Small Language Models (SLMs), following Guglielmo Iozzia's book (Manning, 2026): foundations and LoRA specialization, inference mechanics and ONNX, quantization benchmarks, CPU profiling, multi-target deployment (cloud, laptop, Android), and local RAG.",
+      "children": [
+        {
+          "name": "Overview",
+          "slug": "overview",
+          "description": "Chapter-ordered roadmap of the SLM group's presentations, notebooks, and source repository.",
+          "markdown": "small-language-model/overview.md"
+        },
+        {
+          "name": "Chapters",
+          "slug": "chapters",
+          "description": "Presentations and hands-on experiments ordered by chapter of Domain-Specific Small Language Models (Iozzia, 2026).",
+          "children": [
+            {
+              "name": "Ch. 1–2 · SLMs & Domain Specialization",
+              "slug": "ch-01-02-slm-domain-specialization",
+              "description": "What SLMs are, Transformer families, cost structure, closed-LLM risks, transfer learning, RAG vs. fine-tuning, and LoRA specialization of BERTimbau in Portuguese.",
+              "markdown": "small-language-model/chapters/01-02-slm-domain-specialization.md"
+            },
+            {
+              "name": "Ch. 4–5 · Running Inference & ONNX",
+              "slug": "ch-04-05-inference-and-onnx",
+              "description": "Memory estimation, GPT-Neo 2.7B inference, KV cache, memory-bound vs. compute-bound diagnostics, batching, ONNX Runtime execution providers, graph optimization, and IOBinding.",
+              "markdown": "small-language-model/chapters/04-05-inference-and-onnx.md"
+            },
+            {
+              "name": "Ch. 6 & 9 · Quantization & Advanced Techniques",
+              "slug": "ch-06-09-quantization-and-advanced",
+              "description": "Controlled Qwen2.5-1.5B quantization benchmark (FP32, FP16, BF16, LLM.int8, NF4, GPTQ, GGUF Q8_0/Q5_K_M/Q4_K_M/Q2_K) plus FlexGen, SmoothQuant, and BitNet.",
+              "markdown": "small-language-model/chapters/06-09-quantization-and-advanced.md"
+            },
+            {
+              "name": "Ch. 11–12 · Deployment & Edge Serving",
+              "slug": "ch-11-12-deployment-and-edge",
+              "description": "Deploying Qwen2.5-0.5B-Instruct across three tiers: cloud microservice (ONNX Runtime + FastAPI + Docker), local laptop (GGUF + llama.cpp + Ollama + Open WebUI), and native Android (MLC LLM / Apache TVM + APK).",
+              "markdown": "small-language-model/chapters/11-12-deployment-and-edge.md"
+            },
+            {
+              "name": "Ch. 13 · Retrieval-Augmented Generation (RAG)",
+              "slug": "ch-13-rag",
+              "description": "End-to-end local RAG pipeline on a Portuguese scientific PDF using PyMuPDF, spaCy sentence chunking, multilingual-e5-base embeddings, LanceDB cosine search, and Llama-3.2-3B-Instruct Q4_K_M via llama-cpp-python.",
+              "markdown": "small-language-model/chapters/13-rag.md"
+            }
+          ]
+        },
+        {
+          "name": "Profiling SLMs (Ch. 7 & 10)",
+          "slug": "profiling",
+          "description": "Self-guided tutorial applying ONNX Runtime CPU profiling, Amdahl's Law, graph optimization, dynamic INT8 quantization, output validation, and post-book performance hypotheses to Qwen2.5-Coder-0.5B-Instruct.",
+          "children": [
+            {
+              "name": "Overview",
+              "slug": "overview",
+              "description": "Tutorial purpose, CPU setup and memory budget, runnable notebook link, experimental provenance, minimal profiling example, and module roadmap.",
+              "markdown": "small-language-model/practice/profiling/overview.md"
+            },
+            {
+              "name": "Measurement and profiling",
+              "slug": "measurement",
+              "description": "The Qwen2.5-Coder-0.5B-Instruct case, prefill vs. decode and KV cache, paired timing, ONNX Runtime profiler JSON parsing, and call frequency vs. accumulated cost.",
+              "markdown": "small-language-model/practice/profiling/measurement.md"
+            },
+            {
+              "name": "Graph optimization, INT8, and FP16",
+              "slug": "optimization",
+              "description": "Amdahl's Law, ORT_ENABLE_ALL operator fusions, dynamic INT8 quantization on MatMul, variance and dtype caveats, and the FP16 CPU Cast counterexample.",
+              "markdown": "small-language-model/practice/profiling/optimization.md"
+            },
+            {
+              "name": "Output validation and limits",
+              "slug": "validation",
+              "description": "Three-task functional and contract validation, observed 25 Nov 2026 results, AST plus subprocess containment vs. sandboxing, and benchmark limitations.",
+              "markdown": "small-language-model/practice/profiling/validation.md"
+            },
+            {
+              "name": "Beyond the book",
+              "slug": "beyond-the-book",
+              "description": "Testable hypotheses for the 5,885 to 2,581 node drop (1.01x), Roofline and FlashAttention, speculative decoding, 2026 hardware studies, and Pareto frontiers.",
+              "markdown": "small-language-model/practice/profiling/beyond-the-book.md"
+            },
+            {
+              "name": "Exercises",
+              "slug": "exercises",
+              "description": "Eight worked interpretation, calculation, experimental-design, and four-criterion Pareto exercises with collapsible solutions.",
+              "markdown": "small-language-model/practice/profiling/exercises.md"
+            },
+            {
+              "name": "Reference and glossary",
+              "slug": "reference",
+              "description": "Operational glossary, notebook section map, provenance boundaries, and primary references with publication dates.",
+              "markdown": "small-language-model/practice/profiling/reference.md"
+            }
+          ]
+        },
+        {
+          "name": "Group team",
+          "slug": "team",
+          "description": "Members of the Small Language Models group and their chapter contributions.",
+          "markdown": "small-language-model/team/team.md"
+        }
+      ]
     },
     {
       "name": "LLMs in Production",
       "slug": "llms-in-production",
-      "description": "Running LLMs in production. Content to be published by the responsible group after their presentation."
+      "description": "Running LLMs locally with LM Studio and deploying them on AWS with Amazon SageMaker: inference APIs, platform setup, model deployment, and endpoint operations.",
+      "children": [
+        {
+          "name": "Local LLMs with LM Studio",
+          "slug": "local-llms",
+          "description": "The first step of the deploy, presented by Waldsson Sacramento: running an LLM on a laptop with LM Studio, the llama.cpp engine and GGUF quantization, what fits in 8 GB of VRAM, and turning the model into an OpenAI-compatible API.",
+          "children": [
+            {
+              "name": "Theory",
+              "slug": "theory",
+              "description": "The concepts behind running an LLM locally, following the presentation slides: LM Studio and the llama.cpp engine, inference and quantization, what fits in 8 GB of VRAM, and how the local model becomes an API on the way to production.",
+              "children": [
+                {
+                  "name": "Overview",
+                  "slug": "overview",
+                  "description": "The deploy ladder, the roadmap of this section, and the presentation slides.",
+                  "markdown": "llms-in-production/local-llms/theory/overview.md"
+                },
+                {
+                  "name": "LM Studio and the engine",
+                  "slug": "lm-studio-and-the-engine",
+                  "description": "What LM Studio is, the llama.cpp/MLX runtime and the GGUF file, token-by-token inference (prefill, generation, KV cache, tok/s), and quantization from FP16 to Q4_K_M.",
+                  "markdown": "llms-in-production/local-llms/theory/01-lm-studio-and-the-engine.md"
+                },
+                {
+                  "name": "What fits on a laptop",
+                  "slug": "what-fits-on-a-laptop",
+                  "description": "The 8 GB VRAM rule of thumb, GPU offload, which models fit, Mixture of Experts, why run locally, and which tasks fit which model.",
+                  "markdown": "llms-in-production/local-llms/theory/02-what-fits-on-a-laptop.md"
+                },
+                {
+                  "name": "From chat to API",
+                  "slug": "from-chat-to-api",
+                  "description": "The LM Studio local server, OpenAI-format endpoints, the base_url switch from local to production, local vs. production, limitations, and common questions.",
+                  "markdown": "llms-in-production/local-llms/theory/03-from-chat-to-api.md"
+                }
+              ]
+            },
+            {
+              "name": "Practice",
+              "slug": "practice",
+              "description": "The live demo, step by step: running a model on the laptop GPU, offline and with images, and then serving the same model as an OpenAI-compatible API.",
+              "children": [
+                {
+                  "name": "Demo setup",
+                  "slug": "setup",
+                  "description": "Map of the demo, how to install LM Studio and the models, what to check before class, the fallback plan, and the sample document.",
+                  "markdown": "llms-in-production/local-llms/practice/setup.md"
+                },
+                {
+                  "name": "01 · Running a model locally",
+                  "slug": "running-a-model-locally",
+                  "description": "Quantizations in the catalog, Qwen3.5-9B on the GPU with tok/s and VRAM, summarizing and extracting JSON from a document offline, and reading a chart with Gemma 4 12B.",
+                  "markdown": "llms-in-production/local-llms/practice/01-running-a-model-locally.md"
+                },
+                {
+                  "name": "02 · The model as an API",
+                  "slug": "the-model-as-an-api",
+                  "description": "Starting the LM Studio server, calling it with curl, and a standard-library Python client whose only link to the laptop is BASE_URL.",
+                  "markdown": "llms-in-production/local-llms/practice/02-the-model-as-an-api.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "LLMs with Amazon SageMaker",
+          "slug": "aws-sagemaker",
+          "description": "Douglas Chalegre's contribution: Amazon SageMaker platform setup, custom and JumpStart deployment, HyperPod scope, and a supplementary managed-endpoint walkthrough.",
+          "children": [
+            {
+              "name": "Theory",
+              "slug": "theory",
+              "description": "Platform concepts, setup, deployment paths, and endpoint operations based on the AWS references used in the presentation.",
+              "children": [
+                {
+                  "name": "Overview and references",
+                  "slug": "overview",
+                  "description": "Presentation scope, reading roadmap, and the four original AWS references.",
+                  "markdown": "llms-in-production/aws-sagemaker/theory/overview.md"
+                },
+                {
+                  "name": "Platform and setup",
+                  "slug": "platform-and-setup",
+                  "description": "Amazon SageMaker, Unified Studio, SageMaker AI, unified domains, and projects.",
+                  "markdown": "llms-in-production/aws-sagemaker/theory/01-platform-and-setup.md"
+                },
+                {
+                  "name": "Deployment and operations",
+                  "slug": "deployment-and-operations",
+                  "description": "Custom models, JumpStart, HyperPod prerequisites, request contracts, monitoring, and cleanup.",
+                  "markdown": "llms-in-production/aws-sagemaker/theory/02-deployment-and-operations.md"
+                }
+              ]
+            },
+            {
+              "name": "Practice",
+              "slug": "practice",
+              "description": "Supplementary study procedure for a managed endpoint through SageMaker AI Studio.",
+              "children": [
+                {
+                  "name": "JumpStart endpoint walkthrough",
+                  "slug": "jumpstart-endpoint",
+                  "description": "Prepare, deploy, invoke, observe, and clean up a managed endpoint; includes a model-dependent Boto3 request example.",
+                  "markdown": "llms-in-production/aws-sagemaker/practice/01-jumpstart-endpoint.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Group team",
+          "slug": "team",
+          "description": "The members of the LLMs in Production group.",
+          "markdown": "llms-in-production/team/team.md"
+        }
+      ]
     },
     {
       "name": "Agentic Coding",
       "slug": "agentic-coding",
-      "description": "Coding with AI agents, following Eden Marco's Agentic Coding with Claude Code: the theory of chapters 1, 2, 8, 9 and 11 (context engineering, Claude Code's basic cycle, output styles, agent skills and deep agents) and a hands-on comparison that builds the same app, HookHub, by vibe coding and with spec-driven design, plus notebooks for chapters 8 and 9.",
+      "description": "Coding with AI agents, following Eden Marco's Agentic Coding with Claude Code: the theory of chapters 1, 2, 3, 4, 8, 9 and 11 (context engineering, Claude Code's basic cycle, essential commands, MCP servers and plugins, output styles, agent skills and deep agents) and a hands-on comparison that builds the same app, HookHub, by vibe coding and with spec-driven design, plus the DevGuard laboratory and notebooks for chapters 8 and 9.",
       "children": [
         {
           "name": "Theory",
           "slug": "theory",
-          "description": "The concepts behind agentic coding, following chapters 1, 2, 8, 9 and 11 of the book: why an agent is much more than a prompt, how Claude Code manages context, the basic cycle of building a project with it, how output styles and skills shape and extend it, and what makes an agent deep.",
+          "description": "The concepts behind agentic coding, following chapters 1, 2, 3, 4, 8, 9 and 11 of the book: why an agent is much more than a prompt, how Claude Code manages context, the basic cycle of building a project with it, its essential commands, MCP servers and plugins, how output styles and skills shape and extend it, and what makes an agent deep.",
           "children": [
             {
               "name": "Ch. 1 · Context engineering",
@@ -141,6 +381,18 @@
               "slug": "the-gist-of-claude-code",
               "description": "The basic cycle: create the project, /init and CLAUDE.md, the permission system, MCP with Playwright, frontend memory context, and spec-driven design in plan mode to build HookHub.",
               "markdown": "agentic-coding/theory/02-the-gist-of-claude-code.md"
+            },
+            {
+              "name": "Ch. 3 · Essential commands in Claude Code",
+              "slug": "essential-commands",
+              "description": "Session, memory, hooks, rewind and skills.",
+              "markdown": "agentic-coding/theory/03-essential-commands.md"
+            },
+            {
+              "name": "Ch. 4 · MCP servers and plugins",
+              "slug": "mcp-servers-and-plugins",
+              "description": "Tool discovery, context, CodeMode and packaging.",
+              "markdown": "agentic-coding/theory/04-mcp-servers-and-plugins.md"
             },
             {
               "name": "Ch. 8 · Output styles",
@@ -165,13 +417,19 @@
         {
           "name": "Practice",
           "slug": "practice",
-          "description": "The seminar demonstration: HookHub built twice with Claude Code, by vibe coding and with spec-driven design, with screenshots and a side-by-side comparison, and the notebooks for chapters 8 and 9 built on DevGuard, the class project.",
+          "description": "The seminar demonstration: HookHub built twice with Claude Code, by vibe coding and with spec-driven design, with screenshots and a side-by-side comparison. DevGuard, the class project, demonstrates hooks and MCP exchanges (chapters 3 and 4) and is the base of the notebooks for chapters 8 and 9.",
           "children": [
             {
               "name": "Vibe coding vs. spec-driven design",
               "slug": "vibe-coding-vs-spec-driven-design",
               "description": "One prompt vs. research, clarifying questions, a spec with acceptance criteria, a plan and tests: the same app, the same model, two very different results.",
               "markdown": "agentic-coding/practice/vibe-coding-vs-spec-driven-design.md"
+            },
+            {
+              "name": "DevGuard · Chapters 3 and 4",
+              "slug": "devguard-claude-code",
+              "description": "A discount project demonstrates a local hook, Git and real MCP messages.",
+              "markdown": "agentic-coding/practice/devguard-claude-code.md"
             },
             {
               "name": "08 · Output styles and the status line",

@@ -6,9 +6,9 @@ Each group has its own section in the sidebar and fills it in after presenting:
 | # | Topic | Folder | Status |
 |---|---|---|---|
 | 1 | Large Language Model | `content/large-language-model/` | published |
-| 2 | Small Language Model | `content/small-language-model/` | waiting for the group |
-| 3 | LLMs in Production | `content/llms-in-production/` | waiting for the group |
-| 4 | Agentic Coding | `content/agentic-coding/` | published (Ch. 1, 2, 8, 9 and 11) |
+| 2 | Small Language Model | `content/small-language-model/` | published |
+| 3 | LLMs in Production | `content/llms-in-production/` | 2 of 4 parts published (local LLMs with LM Studio; LLMs with Amazon SageMaker) |
+| 4 | Agentic Coding | `content/agentic-coding/` | published (Ch. 1–4, 8, 9 and 11) |
 | 5 | Generative Deep Learning | `content/generative-deep-learning/` | waiting for the group |
 
 The **Large Language Model** section follows Sebastian Raschka's *Build a Large Language
