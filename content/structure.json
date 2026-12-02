@@ -13,7 +13,7 @@
         {
           "name": "Theory",
           "slug": "theory",
-          "description": "The concepts behind LLMs, following chapters 1 to 6 of the book: what an LLM is and the Transformer architecture, how text becomes numeric input, how the attention mechanism works, how a GPT model is assembled and generates text, how it is pretrained, and how to fine-tune a pretrained model as a classifier.",
+          "description": "The concepts behind LLMs, following chapters 1 to 7 of the book: what an LLM is and the Transformer architecture, how text becomes numeric input, how the attention mechanism works, how a GPT model is assembled and generates text, how it is pretrained, how to fine-tune it as a classifier, and how to fine-tune it to follow instructions.",
           "children": [
             {
               "name": "Overview",
@@ -56,6 +56,12 @@
               "slug": "fine-tuning-for-classification",
               "description": "Turning a pretrained LLM into a classifier: instruction vs. classification fine-tuning, preparing and padding a labeled dataset, replacing the output head, choosing which layers to train, why only the last token is used, loss and accuracy, and a spam classifier.",
               "markdown": "large-language-model/theory/06-fine-tuning-for-classification.md"
+            },
+            {
+              "name": "Ch. 7 · Fine-tuning to follow instructions",
+              "slug": "fine-tuning-to-follow-instructions",
+              "description": "Turning a pretrained LLM into a chat assistant: Alpaca prompt formatting, dynamic per-batch padding with -100 target masking, full-model SFT, model size vs. factual knowledge, LLM-as-a-judge evaluation, and preference alignment (RLHF/DPO).",
+              "markdown": "large-language-model/theory/07-fine-tuning-to-follow-instructions.md"
             }
           ]
         },
